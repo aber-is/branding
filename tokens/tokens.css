@@ -1,0 +1,56 @@
+/* Aber Industrial Solutions: design tokens for the web.
+ *
+ * Mirrors the tokens in aber-is/aber-industrial-solutions-website
+ * (assets/css/main.css). Change values here first, then copy them across.
+ * Font URLs are relative to this file; adjust them when copying into a site.
+ */
+
+/* ==== Fonts (self-hosted, Latin subset) ==== */
+
+@font-face { font-family: "Poppins"; font-weight: 300; font-display: swap; src: url("../fonts/web/poppins-300.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("../fonts/web/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("../fonts/web/poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-display: swap; src: url("../fonts/web/hanken-grotesk-500.woff2") format("woff2"); }
+
+:root {
+  /* Core palette: monochrome, as in the logo. */
+  --black: #000;
+  --white: #fff;
+  --grey-light: hsl(60 5% 96%); /* #F5F5F4 */
+  --grey-dark: hsl(0 0% 28%); /* #474747 */
+
+  /* Document palette: print and PDF documents only. */
+  --navy: #111155;
+  --heading-navy: #1b1b62;
+  --stripe-blue: #4b4ba4;
+  --ink: #222;
+
+  /* Typography */
+  --font-body: "Poppins", system-ui, sans-serif;
+  /* Free stand-in for the Adobe font Acumin Pro: same width and stroke weight. */
+  --font-heading: "Hanken Grotesk", system-ui, sans-serif;
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: clamp(1.375rem, 1.32rem + 0.37vw, 1.65rem);
+  --text-2xl: clamp(1.75rem, 1.63rem + 0.73vw, 2.3rem);
+  --text-3xl: clamp(2rem, 1.94rem + 1.11vw, 2.95rem);
+  --leading-body: 1.8;
+  --leading-heading: 1.3;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --width-page: 84rem;
+  /* Side padding that keeps content within --width-page. */
+  --inset: max(var(--gutter), (100% - var(--width-page)) / 2);
+  --width-text: 44rem;
+  --header-height: 5rem;
+}
