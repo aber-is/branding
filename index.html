@@ -3,167 +3,172 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>aber.industrial.solutions brand</title>
+  <title>Aber Industrial Solutions Brand Sheet</title>
   <link rel="icon" href="logo/favicon.png">
   <link rel="stylesheet" href="tokens/tokens.css">
   <style>
+    /* Document weights that the web subsets lack, from the print fonts. */
+    @font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/print/Poppins-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url("fonts/print/HankenGrotesk-Bold.ttf") format("truetype"); }
+
+    /* Base */
     * { box-sizing: border-box; margin: 0; }
     body { background: var(--black); color: var(--white); font: 300 var(--text-base) / var(--leading-body) var(--font-body); -webkit-font-smoothing: antialiased; }
     h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; line-height: var(--leading-heading); text-wrap: balance; }
     h1 { font-size: var(--text-3xl); }
-    h2 { font-size: var(--text-2xl); margin-bottom: var(--space-s); }
+    h2 { font-size: var(--text-2xl); }
     h3 { font-size: var(--text-lg); }
+    strong, th { font-weight: 700; }
     a { color: inherit; text-underline-offset: 0.2em; }
-    section { padding: var(--space-xl) var(--inset); }
-    .light { background: var(--grey-light); color: var(--black); }
-    .brand { display: flex; align-items: center; min-height: var(--header-height); padding: 0 var(--inset); font: 500 clamp(var(--text-lg), 0.5rem + 1.75vw, var(--text-2xl)) / 1 var(--font-heading); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--space-l); }
+
+    /* Page: sections alternate light and dark, ending on a dark footer, and
+       space their parts evenly. Outlines use currentColor, so they show on
+       either background. */
+    section, footer { padding: var(--space-xl) var(--inset); }
+    section:nth-of-type(odd) { background: var(--grey-light); color: var(--black); }
+    section > * + *, .part > * + * { margin-top: var(--space-l); }
+    .part > h3 + * { margin-top: var(--space-m); }
+    footer { font-size: var(--text-sm); }
+    .intro { max-width: var(--width-text); }
+
+    /* Downloads */
+    /* Tables scroll sideways on narrow screens instead of widening the page. */
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; font-size: var(--text-sm); }
+    th, td { padding: var(--space-xs) var(--space-l) var(--space-xs) 0; text-align: left; white-space: nowrap; border-bottom: 1px solid currentColor; }
+
+    /* Logo: side by side, as wide as the type specimens. */
+    .logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-m); max-width: 210mm; }
+    .logos img { width: 100%; border: 1px solid currentColor; }
+
+    /* Colour */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--space-l); }
     .swatch div { aspect-ratio: 3 / 2; border: 1px solid currentColor; margin-bottom: var(--space-xs); }
     .swatch p { font-size: var(--text-sm); }
-    .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--space-m); }
-    .logos img { width: 100%; border: 1px solid var(--grey-dark); }
-    .specimen > * + * { margin-top: var(--space-m); }
-    .label { font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
-    .button { display: inline-block; border: 1px solid currentColor; padding: var(--space-s) var(--space-m); font-size: var(--text-xs); font-weight: 500; line-height: 1.2; letter-spacing: 0.02em; text-decoration: none; }
-    .button:hover { background: var(--white); color: var(--black); }
-    .light .button:hover { background: var(--black); color: var(--white); }
-    .rules { max-width: var(--width-text); margin-bottom: var(--space-l); padding-left: 1.2em; }
-    .downloads { border-collapse: collapse; margin-top: var(--space-l); font-size: var(--text-sm); }
-    .downloads th, .downloads td { padding: var(--space-xs) var(--space-m) var(--space-xs) 0; text-align: left; }
-    .downloads th { font-weight: 500; }
-    .buttons { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-l); }
-    /* Document weights that the web subsets lack, from the print fonts. */
-    @font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/print/Poppins-Regular.ttf") format("truetype"); }
-    @font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url("fonts/print/HankenGrotesk-Bold.ttf") format("truetype"); }
-    .doc-band { display: flex; justify-content: space-between; align-items: end; height: 56pt; padding: 0 15mm 13pt; background: var(--navy); color: var(--white); font: 700 16pt var(--font-heading); text-transform: uppercase; }
+
+    /* Type specimens: a web page and a document page, built the same way. */
+    .specimen { max-width: 210mm; border: 1px solid currentColor; }
+    .specimen-body { padding: 20pt 15mm; }
+    .specimen-body > * + * { margin-top: 12pt; }
+    .web { background: var(--black); color: var(--white); }
+    .web-header { display: flex; align-items: center; min-height: var(--header-height); padding: 0 15mm; border-bottom: 1px solid var(--grey-dark); font: 500 var(--text-lg) / 1 var(--font-heading); }
+    .web .display { font: 500 var(--text-3xl) / var(--leading-heading) var(--font-heading); }
+    .web .subtitle { font: 500 var(--text-xl) / var(--leading-heading) var(--font-heading); }
+    .doc { background: var(--white); color: var(--ink); font: 400 10.5pt / 15pt var(--font-body); }
+    .doc-band { display: flex; justify-content: space-between; align-items: end; box-sizing: content-box; height: 56pt; padding: 0 15mm 13pt; border-bottom: 3mm solid var(--stripe-blue); background: var(--navy); color: var(--white); font: 700 16pt var(--font-heading); text-transform: uppercase; }
     /* The SVG canvas pads the letters; scale and offset it so the letters are 8 mm high and sit on the margin and baseline. */
     .doc-band img { height: 10.1mm; margin: 0 -1.33mm -1.05mm 0; }
-    .doc-stripe { height: 3mm; background: var(--stripe-blue); }
-    .doc-page { background: var(--white); color: var(--ink); font: 400 10.5pt / 15pt var(--font-body); max-width: 210mm; }
-    .doc-body { padding: 20pt 15mm; }
-    .doc-body h1 { font: 500 28pt / 36pt var(--font-heading); color: var(--navy); }
-    .doc-body h1 + p { font: 500 20pt / 26pt var(--font-heading); color: var(--navy); margin-bottom: 20pt; }
-    .doc-body h3 { font: 700 16pt / 16pt var(--font-heading); color: var(--heading-navy); margin-bottom: 12pt; }
-    .prose { max-width: var(--width-text); }
-    footer { padding: var(--space-l) var(--inset); font-size: var(--text-xs); }
+    .doc .display { font: 500 28pt / 36pt var(--font-heading); color: var(--navy); }
+    .doc .subtitle { font: 500 20pt / 26pt var(--font-heading); color: var(--navy); }
+    .doc h3 { font: 700 16pt / 16pt var(--font-heading); color: var(--heading-navy); }
   </style>
 </head>
 <body>
-  <header class="brand">aber.industrial.solutions</header>
-
   <section>
-    <p class="label">Brand</p>
-    <h1>Aber Industrial Solutions</h1>
-    <ul class="rules" style="margin-top: var(--space-m)">
-      <li>Write Aber Industrial Solutions in text, AIS after the first mention.</li>
-      <li>The wordmark aber.industrial.solutions and the monogram ais are always lowercase.</li>
-      <li>Black and white, square corners, plain type. No decoration, shadows or icons.</li>
-    </ul>
+    <h1>Brand Sheet</h1>
+    <p class="intro">The logo, colours, typefaces and design tokens of Aber Industrial Solutions, for the production of websites, documents or print material.</p>
   </section>
 
   <section>
     <h2>Logo</h2>
-    <ul class="rules">
-      <li>Black on light backgrounds, white on dark. No other colours, effects or distortion.</li>
-      <li>Always use the files below; never retype the monogram.</li>
-      <li>Use SVG where possible, PNG only where vectors aren't accepted.</li>
-    </ul>
     <div class="logos">
       <img src="logo/svg/ais-logo-horizontal-light-solid.svg" alt="ais logo, black on white">
       <img src="logo/svg/ais-logo-horizontal-dark-solid.svg" alt="ais logo, white on black">
-      <img src="logo/svg/ais-logo-square-light-solid.svg" alt="ais logo, square, black on white">
-      <img src="logo/svg/ais-logo-square-dark-solid.svg" alt="ais logo, square, white on black">
     </div>
-    <table class="downloads">
-      <thead><tr><th>Logo</th><th>Background</th><th colspan="3">Download</th></tr></thead>
-      <tbody>
-        <tr><td>Black, horizontal</td><td>Transparent</td><td><a href="logo/svg/ais-logo-horizontal-light.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-light.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-light.png" download>PNG</a></td></tr>
-        <tr><td>Black, horizontal</td><td>White</td><td><a href="logo/svg/ais-logo-horizontal-light-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-light-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-light-solid.png" download>PNG</a></td></tr>
-        <tr><td>White, horizontal</td><td>Transparent</td><td><a href="logo/svg/ais-logo-horizontal-dark.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-dark.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-dark.png" download>PNG</a></td></tr>
-        <tr><td>White, horizontal</td><td>Black</td><td><a href="logo/svg/ais-logo-horizontal-dark-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-dark-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-dark-solid.png" download>PNG</a></td></tr>
-        <tr><td>Black, square</td><td>Transparent</td><td><a href="logo/svg/ais-logo-square-light.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-light.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-light.png" download>PNG</a></td></tr>
-        <tr><td>Black, square</td><td>White</td><td><a href="logo/svg/ais-logo-square-light-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-light-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-light-solid.png" download>PNG</a></td></tr>
-        <tr><td>White, square</td><td>Transparent</td><td><a href="logo/svg/ais-logo-square-dark.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-dark.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-dark.png" download>PNG</a></td></tr>
-        <tr><td>White, square</td><td>Black</td><td><a href="logo/svg/ais-logo-square-dark-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-dark-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-dark-solid.png" download>PNG</a></td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="light">
-    <h2>Colour</h2>
-    <h3>Core</h3>
-    <div class="grid" style="margin: var(--space-m) 0 var(--space-l)">
-      <div class="swatch"><div style="background: var(--black)"></div><p><strong>Black</strong><br>#000000</p></div>
-      <div class="swatch"><div style="background: var(--white)"></div><p><strong>White</strong><br>#FFFFFF</p></div>
-      <div class="swatch"><div style="background: var(--grey-light)"></div><p><strong>Grey light</strong><br>#F5F5F4</p></div>
-      <div class="swatch"><div style="background: var(--grey-dark)"></div><p><strong>Grey dark</strong><br>#474747</p></div>
-    </div>
-    <h3>Documents</h3>
-    <div class="grid" style="margin-top: var(--space-m)">
-      <div class="swatch"><div style="background: var(--navy)"></div><p><strong>Navy</strong><br>#111155</p></div>
-      <div class="swatch"><div style="background: var(--heading-navy)"></div><p><strong>Heading navy</strong><br>#1B1B62</p></div>
-      <div class="swatch"><div style="background: var(--stripe-blue)"></div><p><strong>Stripe blue</strong><br>#4B4BA4</p></div>
-      <div class="swatch"><div style="background: var(--ink)"></div><p><strong>Ink</strong><br>#222222</p></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Logo</th><th>Shape</th><th>Background</th><th>SVG</th><th>PDF</th><th>PNG</th></tr></thead>
+        <tbody>
+          <tr><td>Black</td><td>Horizontal</td><td>Transparent</td><td><a href="logo/svg/ais-logo-horizontal-light.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-light.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-light.png" download>PNG</a></td></tr>
+          <tr><td>Black</td><td>Horizontal</td><td>White</td><td><a href="logo/svg/ais-logo-horizontal-light-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-light-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-light-solid.png" download>PNG</a></td></tr>
+          <tr><td>White</td><td>Horizontal</td><td>Transparent</td><td><a href="logo/svg/ais-logo-horizontal-dark.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-dark.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-dark.png" download>PNG</a></td></tr>
+          <tr><td>White</td><td>Horizontal</td><td>Black</td><td><a href="logo/svg/ais-logo-horizontal-dark-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-horizontal-dark-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-horizontal-dark-solid.png" download>PNG</a></td></tr>
+          <tr><td>Black</td><td>Square</td><td>Transparent</td><td><a href="logo/svg/ais-logo-square-light.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-light.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-light.png" download>PNG</a></td></tr>
+          <tr><td>Black</td><td>Square</td><td>White</td><td><a href="logo/svg/ais-logo-square-light-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-light-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-light-solid.png" download>PNG</a></td></tr>
+          <tr><td>White</td><td>Square</td><td>Transparent</td><td><a href="logo/svg/ais-logo-square-dark.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-dark.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-dark.png" download>PNG</a></td></tr>
+          <tr><td>White</td><td>Square</td><td>Black</td><td><a href="logo/svg/ais-logo-square-dark-solid.svg" download>SVG</a></td><td><a href="logo/pdf/ais-logo-square-dark-solid.pdf" download>PDF</a></td><td><a href="logo/png/ais-logo-square-dark-solid.png" download>PNG</a></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section>
-    <h2>Typography: web</h2>
-    <ul class="rules">
-      <li>Hanken Grotesk for headings, Poppins Light for text. No italics.</li>
-      <li>Self-host the fonts; don't load them from Google Fonts.</li>
-    </ul>
-    <div class="specimen prose">
-      <p class="label">Hanken Grotesk 500, headings</p>
-      <h1>Connecting Systems and Data</h1>
-      <h3>Standardisation, integration and migration</h3>
-      <p class="label">Poppins 300, body</p>
-      <p>Over three decades of experience in SCADA and industrial software solutions trusted by leading global manufacturers. <strong>Poppins 700 for emphasis.</strong></p>
-    </div>
-    <div class="buttons">
-      <a class="button" href="tokens/tokens.css" download>tokens.css</a>
-      <a class="button" href="tokens/tokens.json" download>tokens.json</a>
-      <a class="button" href="fonts/web/poppins-300.woff2" download>Poppins 300</a>
-      <a class="button" href="fonts/web/poppins-500.woff2" download>Poppins 500</a>
-      <a class="button" href="fonts/web/poppins-700.woff2" download>Poppins 700</a>
-      <a class="button" href="fonts/web/hanken-grotesk-500.woff2" download>Hanken Grotesk 500</a>
-    </div>
-  </section>
-
-  <section class="light">
-    <h2>Typography: documents</h2>
-    <ul class="rules">
-      <li>Poppins Regular for text: Light is too grey on paper.</li>
-    </ul>
-    <div class="doc-page">
-      <div class="doc-band"><span>Case Study</span><img src="logo/svg/ais-logo-horizontal-dark.svg" alt="ais"></div>
-      <div class="doc-stripe"></div>
-      <div class="doc-body">
-        <h1>Hanken Grotesk Medium</h1>
-        <p>Display 28/36 pt and subtitle 20/26 pt in navy</p>
-        <h3>The Challenge</h3>
-        <p>Headings are Hanken Grotesk Bold. Body text is Poppins Regular, 10.5 pt on a 15 pt line pitch in ink, left-aligned. <strong>Poppins Bold for emphasis.</strong></p>
+    <h2>Colour</h2>
+    <div class="part">
+      <h3>Web</h3>
+      <div class="swatches">
+        <div class="swatch"><div style="background: var(--black)"></div><p><strong>Black</strong><br>#000000</p></div>
+        <div class="swatch"><div style="background: var(--white)"></div><p><strong>White</strong><br>#FFFFFF</p></div>
+        <div class="swatch"><div style="background: var(--grey-light)"></div><p><strong>Grey light</strong><br>#F5F5F4</p></div>
+        <div class="swatch"><div style="background: var(--grey-dark)"></div><p><strong>Grey dark</strong><br>#474747</p></div>
       </div>
     </div>
-    <div class="buttons">
-      <a class="button" href="tokens/ais-brand.typ" download>ais-brand.typ</a>
-      <a class="button" href="fonts/print/Poppins-Regular.ttf" download>Poppins Regular</a>
-      <a class="button" href="fonts/print/Poppins-Bold.ttf" download>Poppins Bold</a>
-      <a class="button" href="fonts/print/HankenGrotesk-Medium.ttf" download>Hanken Grotesk Medium</a>
-      <a class="button" href="fonts/print/HankenGrotesk-Bold.ttf" download>Hanken Grotesk Bold</a>
+    <div class="part">
+      <h3>Documents</h3>
+      <div class="swatches">
+        <div class="swatch"><div style="background: var(--navy)"></div><p><strong>Navy</strong><br>#111155</p></div>
+        <div class="swatch"><div style="background: var(--heading-navy)"></div><p><strong>Heading navy</strong><br>#1B1B62</p></div>
+        <div class="swatch"><div style="background: var(--stripe-blue)"></div><p><strong>Stripe blue</strong><br>#4B4BA4</p></div>
+        <div class="swatch"><div style="background: var(--ink)"></div><p><strong>Ink</strong><br>#222222</p></div>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Voice</h2>
-    <ul class="rules">
-      <li>Factual and concise. Concrete numbers, no exclamation marks, no hype.</li>
-      <li>British English, mirrored in German with the formal “Sie”.</li>
-      <li>“We” for the company. Short calls to action: “Email us”, “Read more”.</li>
-    </ul>
+    <h2>Typography</h2>
+    <div class="part">
+      <h3>Web</h3>
+      <div class="specimen web">
+        <div class="web-header">aber.industrial.solutions</div>
+        <div class="specimen-body">
+          <p class="display">Hanken Grotesk Medium</p>
+          <p class="subtitle">Headings and subtitles</p>
+          <p>Body text is Poppins Light, 1rem on a 1.8 line height. <strong>Poppins Bold for emphasis.</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="part">
+      <h3>Documents</h3>
+      <div class="specimen doc">
+        <div class="doc-band"><span>Case Study</span><img src="logo/svg/ais-logo-horizontal-dark.svg" alt="ais"></div>
+        <div class="specimen-body">
+          <p class="display">Hanken Grotesk Medium</p>
+          <p class="subtitle">Titles and subtitles, in navy</p>
+          <h3>Hanken Grotesk Bold</h3>
+          <p>Body text is Poppins Regular, 10.5 pt on a 15 pt line pitch, in ink. <strong>Poppins Bold for emphasis.</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Typeface</th><th>Weight</th><th>Web</th><th>Documents</th></tr></thead>
+        <tbody>
+          <tr><td>Hanken Grotesk</td><td>Medium 500</td><td><a href="fonts/web/hanken-grotesk-500.woff2" download>WOFF2</a></td><td><a href="fonts/print/HankenGrotesk-Medium.ttf" download>TTF</a></td></tr>
+          <tr><td>Hanken Grotesk</td><td>Bold 700</td><td>–</td><td><a href="fonts/print/HankenGrotesk-Bold.ttf" download>TTF</a></td></tr>
+          <tr><td>Poppins</td><td>Light 300</td><td><a href="fonts/web/poppins-300.woff2" download>WOFF2</a></td><td>–</td></tr>
+          <tr><td>Poppins</td><td>Regular 400</td><td>–</td><td><a href="fonts/print/Poppins-Regular.ttf" download>TTF</a></td></tr>
+          <tr><td>Poppins</td><td>Medium 500</td><td><a href="fonts/web/poppins-500.woff2" download>WOFF2</a></td><td>–</td></tr>
+          <tr><td>Poppins</td><td>Bold 700</td><td><a href="fonts/web/poppins-700.woff2" download>WOFF2</a></td><td><a href="fonts/print/Poppins-Bold.ttf" download>TTF</a></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <footer class="light">
+  <section>
+    <h2>Tokens</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>File</th><th>For</th><th>Download</th></tr></thead>
+        <tbody>
+          <tr><td>tokens.css</td><td>Websites</td><td><a href="tokens/tokens.css" download>CSS</a></td></tr>
+          <tr><td>ais-brand.typ</td><td>Typst documents</td><td><a href="tokens/ais-brand.typ" download>Typst</a></td></tr>
+          <tr><td>tokens.json</td><td>Other tools</td><td><a href="tokens/tokens.json" download>JSON</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
     © Aber Industrial Solutions Ltd. The logo may be used to refer to Aber Industrial Solutions but not altered.
     Fonts: <a href="fonts/OFL.txt">SIL Open Font License</a>.
     <a href="https://aber-is.de/">aber-is.de</a>
